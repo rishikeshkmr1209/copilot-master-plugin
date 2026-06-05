@@ -1,0 +1,54 @@
+{
+  "md_base_path": "$PROJECT_ROOT/docs/artifacts/<ticketId>",
+  "state_base_path": "$PROJECT_ROOT/docs/artifacts/<ticketId>/.state",
+  "phases": {
+    "00-jira-classification": {
+      "reads": [],
+      "writes": ["pipeline_state_<ticket>.json", "artifact-digest.md"]
+    },
+    "01-requirements": {
+      "reads": [],
+      "writes": ["ph1_problem_spec.md"]
+    },
+    "02-architecture": {
+      "reads": ["ph1_problem_spec.md ## Problem Statement", "ph1_problem_spec.md ## Functional Requirements"],
+      "writes": ["ph2_design_spec.md"]
+    },
+    "03-design-review": {
+      "reads": ["ph2_design_spec.md"],
+      "writes": ["ph3_design_review.md"]
+    },
+    "03b-qa-test-generation": {
+      "reads": ["ph1_problem_spec.md", "ph2_design_spec.md"],
+      "writes": ["ph3b_qa_test_plan.md", "qa_automation.json", "qa_jira_issues.json"]
+    },
+    "04-impl-planning": {
+      "reads": ["ph2_design_spec.md", "ph3_design_review.md"],
+      "writes": ["ph4_implementation_plan.md"]
+    },
+    "05-implementation": {
+      "reads": ["ph4_implementation_plan.md", "artifact-digest.md"],
+      "writes": ["impl_state.json"]
+    },
+    "06-simplify": {
+      "reads": ["impl_state.json"],
+      "writes": []
+    },
+    "07-code-review": {
+      "reads": [],
+      "writes": []
+    },
+    "08-verify": {
+      "reads": ["ph1_problem_spec.md", "ph4_implementation_plan.md"],
+      "writes": ["ph8_verification_report.md"]
+    },
+    "09-risk": {
+      "reads": ["ph8_verification_report.md", "ph2_design_spec.md"],
+      "writes": ["ph9_risk_assessment.md"]
+    },
+    "10-create-pr": {
+      "reads": ["ph9_risk_assessment.md", "artifact-digest.md"],
+      "writes": []
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "hooks": [
+    {
+      "event": "UserPromptSubmit",
+      "script": "hooks/scan-prompt.ts",
+      "description": "Block prompts containing API keys, credentials, PII"
+    },
+    {
+      "event": "PreToolUse",
+      "script": "hooks/guard-destructive-commands.ts",
+      "conditions": ["Bash"],
+      "description": "Block dangerous commands like rm -rf /, mkfs, dd to block devices"
+    },
+    {
+      "event": "PreToolUse",
+      "script": "hooks/guard-env-files.ts",
+      "conditions": ["Read", "Edit", "Write", "Bash", "Glob"],
+      "description": "Block all access to .env files"
+    },
+    {
+      "event": "PostToolUse",
+      "script": "hooks/eslint-on-save.ts",
+      "conditions": ["Write", "Edit"],
+      "description": "Run eslint --fix on JS/TS files after write/edit"
+    },
+    {
+      "event": "PostToolUse",
+      "script": "hooks/context-monitor.ts",
+      "description": "Track context window consumption; warn at 65%/75%"
+    },
+    {
+      "event": "Stop",
+      "script": "hooks/notify-bell.ts",
+      "description": "Audio chime when Copilot finishes a task"
+    },
+    {
+      "event": "Stop",
+      "script": "hooks/session-learnings-check.ts",
+      "description": "Detect repeated corrections, suggest copilot-instructions.md updates"
+    }
+  ]
+}

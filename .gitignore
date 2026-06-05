@@ -1,0 +1,19 @@
+node_modules/
+dist/
+*.js.map
+*.d.ts
+
+# SDLC pipeline ephemeral checkpoints
+docs/artifacts/*/.state/
+
+# Local config overrides
+.env
+.env.local
+
+# IDE
+.vscode/settings.json
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

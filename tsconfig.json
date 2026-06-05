@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
+    "lib": ["ES2022"],
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "outDir": "dist",
+    "rootDir": ".",
+    "declaration": true,
+    "sourceMap": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "paths": {
+      "@hooks/*": ["hooks/*"],
+      "@scripts/*": ["scripts/*"],
+      "@config/*": ["config/*"]
+    }
+  },
+  "include": ["hooks/**/*.ts", "scripts/**/*.ts", ".github/skills/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}
